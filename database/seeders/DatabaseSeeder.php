@@ -2,24 +2,19 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Carga los datos de DEMOSTRACIÓN (ficticios): catálogo de carreras, configuración,
+     * 5 usuarios, periodo 2026-B con 3 cortes, 13 alumnos con sus registros,
+     * predicciones, factores, escenarios, un plan de intervención y alertas.
+     * Contraseña de todos los usuarios: password
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        DB::unprepared(file_get_contents(database_path('seeders/sql/satde_demo.sql')));
     }
 }
