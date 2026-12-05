@@ -1,0 +1,58 @@
+<?php
+
+// Mensajes de validación en español (solo las reglas que usa SATDE).
+return [
+    'after' => 'La :attribute debe ser posterior a :date.',
+    'after_or_equal' => 'La :attribute debe ser igual o posterior a :date.',
+    'alpha_dash' => 'El campo :attribute solo puede tener letras, números, guiones y guiones bajos.',
+    'before' => 'La :attribute debe ser anterior a :date.',
+    'before_or_equal' => 'La :attribute debe ser igual o anterior a :date.',
+    'between' => [
+        'numeric' => 'El campo :attribute debe estar entre :min y :max.',
+        'string' => 'El campo :attribute debe tener entre :min y :max caracteres.',
+    ],
+    'boolean' => 'El campo :attribute debe ser verdadero o falso.',
+    'date' => 'El campo :attribute no es una fecha válida.',
+    'email' => 'El campo :attribute debe ser un correo válido.',
+    'exists' => 'El :attribute seleccionado no es válido.',
+    'in' => 'El :attribute seleccionado no es válido.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => [
+        'numeric' => 'El campo :attribute no debe ser mayor que :max.',
+        'string' => 'El campo :attribute no debe tener más de :max caracteres.',
+    ],
+    'min' => [
+        'numeric' => 'El campo :attribute debe ser al menos :min.',
+        'string' => 'El campo :attribute debe tener al menos :min caracteres.',
+    ],
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'regex' => 'El formato de :attribute no es válido.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'required_unless' => 'El campo :attribute es obligatorio salvo que :other sea :values.',
+    'string' => 'El campo :attribute debe ser texto.',
+    'unique' => 'Ya existe un registro con ese :attribute.',
+
+    'attributes' => [
+        'name' => 'nombre',
+        'nombre' => 'nombre',
+        'email' => 'correo',
+        'password' => 'contraseña',
+        'rol' => 'rol',
+        'carrera_id' => 'carrera',
+        'clave' => 'clave',
+        'fecha_inicio' => 'fecha de inicio',
+        'fecha_fin' => 'fecha de fin',
+        'numero' => 'número de corte',
+        'fecha_corte' => 'fecha del corte',
+        'matricula' => 'matrícula',
+        'semestre' => 'semestre',
+        'promedio_bachillerato' => 'promedio de bachillerato',
+        'puntaje_admision' => 'puntaje de admisión',
+        'tipo_ingreso' => 'tipo de ingreso',
+        'tutor_id' => 'tutor',
+        'genero' => 'género',
+        'fecha_nacimiento' => 'fecha de nacimiento',
+        'estado_civil' => 'estado civil',
+        'escolaridad_padres' => 'escolaridad de los padres',
+    ],
+];

@@ -67,3 +67,28 @@ document.addEventListener('submit', (evento) => {
 
 // Reabrir el modal que tuvo errores de validación
 document.querySelectorAll('dialog[data-reabrir="1"]').forEach((dialog) => dialog.showModal());
+// ===================== Menú lateral en celular =====================
+const sidebar = document.getElementById('sidebar');
+const sidebarFondo = document.getElementById('sidebar-fondo');
+const abrirMenu = document.getElementById('abrir-menu');
+
+function menu(abierto) {
+    if (!sidebar) return;
+    sidebar.classList.toggle('-translate-x-full', !abierto);
+    sidebarFondo.classList.toggle('hidden', !abierto);
+    abrirMenu?.setAttribute('aria-expanded', String(abierto));
+    document.body.classList.toggle('overflow-hidden', abierto);
+}
+
+abrirMenu?.addEventListener('click', () => menu(true));
+document.getElementById('cerrar-menu')?.addEventListener('click', () => menu(false));
+sidebarFondo?.addEventListener('click', () => menu(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+
+// Al tocar un enlace del menú en celular, se cierra
+sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    if (window.innerWidth < 1024) menu(false);
+}));
+
+// Si agrandas la ventana con el menú abierto, se limpia el estado
+window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) menu(false); });

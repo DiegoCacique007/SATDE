@@ -21,13 +21,16 @@
     ];
 @endphp
 
-<nav aria-label="Menú principal" class="flex h-full min-h-screen flex-col gap-6 px-4 py-6 text-slate-300">
-    <a href="{{ route('inicio') }}" class="flex items-center gap-2.5 text-white">
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-acento-600 font-display font-semibold">S</span>
+<nav aria-label="Menú principal" class="flex min-h-full flex-col gap-6 px-4 py-6 text-slate-300">
+
+    {{-- Logo (deja espacio a la derecha para la ✕ en celular) --}}
+    <a href="{{ route('inicio') }}" class="flex items-center gap-2.5 pr-12 text-white lg:pr-0">
+        <img src="{{ asset('images/Satde-logo.png') }}" alt="" class="h-9 w-9 flex-none rounded-lg ring-1 ring-white/10">
         <span class="flex flex-col">
             <span class="font-display text-lg font-semibold leading-tight">SATDE</span>
             <span class="text-xs text-slate-400">Alerta temprana</span>
         </span>
+
     </a>
 
     @foreach ($grupos as $titulo => $items)
@@ -38,27 +41,29 @@
                 @foreach ($visibles as [$etiqueta, $ruta, $patron])
                     @php $activo = request()->routeIs($patron); @endphp
                     <a href="{{ route($ruta) }}" @if ($activo) aria-current="page" @endif
-                       @class([
-                           'flex min-h-10 items-center rounded-lg px-3 text-sm',
-                           'bg-slate-800 font-semibold text-white' => $activo,
-                           'hover:bg-slate-800/60 hover:text-white' => ! $activo,
-                       ])>{{ $etiqueta }}</a>
+                        @class([
+                            'flex min-h-11 items-center rounded-lg px-3 text-sm lg:min-h-10',
+                            'bg-slate-800 font-semibold text-white' => $activo,
+                            'hover:bg-slate-800/60 hover:text-white' => ! $activo,
+                        ])>{{ $etiqueta }}</a>
                 @endforeach
             </div>
         @endif
     @endforeach
 
+    {{-- Usuario y cerrar sesión --}}
     <div class="mt-auto flex flex-col gap-2 border-t border-slate-800 pt-4">
         <div class="flex items-center gap-2.5 px-3">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-700 text-xs font-semibold text-white">{{ $user->iniciales() }}</span>
-            <span class="flex flex-col">
-                <span class="text-sm text-white">{{ $user->name }}</span>
-                <span class="text-xs text-slate-400">{{ $user->nombreRol() }}{{ $user->carrera ? ' · '.$user->carrera->clave : '' }}</span>
+            <span class="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-slate-700 text-xs font-semibold text-white">{{ $user->iniciales() }}</span>
+            <span class="flex min-w-0 flex-col">
+                <span class="truncate text-sm text-white" title="{{ $user->name }}">{{ $user->name }}</span>
+                <span class="truncate text-xs text-slate-400">{{ $user->nombreRol() }}{{ $user->carrera ? ' · '.$user->carrera->clave : '' }}</span>
             </span>
         </div>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="flex min-h-10 w-full items-center rounded-lg px-3 text-left text-sm hover:bg-slate-800/60 hover:text-white">Cerrar sesión</button>
+            <button type="submit" class="flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm hover:bg-slate-800/60 hover:text-white lg:min-h-10">Cerrar sesión</button>
+
         </form>
     </div>
 </nav>
