@@ -2,17 +2,11 @@
 
 return [
 
-    /*
-    |--------------------------------------------------------------------------
-    | Third Party Services
-    |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
-    */
+    'satde_ia' => [
+        'url' => env('SATDE_IA_URL', 'http://127.0.0.1:5001'),
+        'clave' => env('SATDE_IA_CLAVE'),
+        'timeout' => env('SATDE_IA_TIMEOUT', 300),
+    ],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),

@@ -13,6 +13,7 @@ class ContrafactualCambio extends Model
 
     public const ETIQUETAS = [
         'promedio_general' => 'Promedio general',
+        'materias_aprobadas' => 'Materias aprobadas',
         'materias_reprobadas' => 'Materias reprobadas',
         'asistencia_pct' => 'Asistencia (%)',
         'asesorias_horas' => 'Asesorías (h/semana)',
@@ -29,4 +30,5 @@ class ContrafactualCambio extends Model
     {
         return $this->belongsTo(Contrafactual::class);
     }
+
 }

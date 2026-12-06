@@ -1,15 +1,17 @@
 <?php
-use App\Http\Controllers\AlertaController;
-use App\Http\Controllers\IntervencionController;
+
 use App\Http\Controllers\Admin\AlumnoCatalogoController;
 use App\Http\Controllers\Admin\CargaDatosController;
 use App\Http\Controllers\Admin\CarreraController;
 use App\Http\Controllers\Admin\CorteController;
+use App\Http\Controllers\Admin\ModeloIaController;
 use App\Http\Controllers\Admin\PeriodoController;
 use App\Http\Controllers\Admin\UsuarioController;
+use App\Http\Controllers\AlertaController;
 use App\Http\Controllers\AlumnoController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\IntervencionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route(auth()->check() ? 'inicio' : 'login'));
@@ -27,6 +29,7 @@ Route::middleware(['auth', 'role'])->group(function () {
     // --- Tutoría ---
     Route::get('/alumnos', [AlumnoController::class, 'index'])->name('alumnos.index');
     Route::get('/alumnos/{alumno}', [AlumnoController::class, 'show'])->name('alumnos.show');
+
     Route::get('/alertas', [AlertaController::class, 'index'])->name('alertas.index');
     Route::patch('/alertas/vistas', [AlertaController::class, 'marcarTodas'])->name('alertas.vistas');
     Route::get('/alertas/{alerta}/abrir', [AlertaController::class, 'abrir'])->name('alertas.abrir');
@@ -60,17 +63,20 @@ Route::middleware(['auth', 'role'])->group(function () {
         Route::resource('alumnos', AlumnoCatalogoController::class)
             ->only(['index', 'store', 'update', 'destroy'])->parameters(['alumnos' => 'alumno']);
 
-        // Carga de datos y perfiles de importación (una sola vista)
+        // Carga de datos y perfiles de importación
         Route::get('/carga-datos', [CargaDatosController::class, 'index'])->name('carga.index');
-        Route::get('/carga-datos/plantilla', [CargaDatosController::class, 'plantilla'])->name('carga.plantilla');
         Route::post('/carga-datos', [CargaDatosController::class, 'store'])->name('carga.store');
+        Route::get('/carga-datos/plantilla', [CargaDatosController::class, 'plantilla'])->name('carga.plantilla');
         Route::post('/carga-datos/{importacion}/confirmar', [CargaDatosController::class, 'confirmar'])->name('carga.confirmar');
         Route::delete('/carga-datos/{importacion}', [CargaDatosController::class, 'cancelar'])->name('carga.cancelar');
         Route::post('/perfiles-importacion', [CargaDatosController::class, 'guardarPerfil'])->name('perfiles.store');
         Route::put('/perfiles-importacion/{perfil}', [CargaDatosController::class, 'actualizarPerfil'])->name('perfiles.update');
         Route::delete('/perfiles-importacion/{perfil}', [CargaDatosController::class, 'eliminarPerfil'])->name('perfiles.destroy');
 
-        // Próximo sprint
-        Route::view('/modelo', 'proximamente', ['titulo' => 'Modelo de IA', 'sprint' => 4])->name('modelo.index');
+        // Modelo de IA
+        Route::get('/modelo', [ModeloIaController::class, 'index'])->name('modelo.index');
+        Route::post('/modelo/registrar', [ModeloIaController::class, 'registrar'])->name('modelo.registrar');
+        Route::patch('/modelo/{modelo}/activar', [ModeloIaController::class, 'activar'])->name('modelo.activar');
+        Route::post('/modelo/ejecutar', [ModeloIaController::class, 'ejecutar'])->name('modelo.ejecutar');
     });
 });

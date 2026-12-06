@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Builder;
+
 class Alumno extends Model
 {
     use SoftDeletes;
@@ -35,6 +36,8 @@ class Alumno extends Model
             $alumno->codigo_anonimo = $codigo;
         });
     }
+
+    /** R13: alumnos que puede ver el usuario (tutor: asignados; coordinador: su carrera; admin: todos). */
     public function scopeVisiblesPara(Builder $query, User $user): Builder
     {
         return match ($user->rol) {
@@ -43,6 +46,7 @@ class Alumno extends Model
             default => $query->whereHas('asignacionVigente', fn ($a) => $a->where('tutor_id', $user->id)),
         };
     }
+
     public function carrera(): BelongsTo
     {
         return $this->belongsTo(Carrera::class);
@@ -79,9 +83,10 @@ class Alumno extends Model
         return $this->hasMany(Prediccion::class);
     }
 
+    /** Predicción del corte más reciente; si ese corte tiene varias (de distintos modelos), la más nueva. */
     public function prediccionActual(): HasOne
     {
-        return $this->hasOne(Prediccion::class)->latestOfMany('corte_id');
+        return $this->hasOne(Prediccion::class)->latestOfMany(['corte_id', 'id']);
     }
 
     public function intervenciones(): HasMany
