@@ -59,7 +59,8 @@ class AlumnoController extends Controller
             'prediccionActual.factores',
             'prediccionActual.contrafactuales.cambios',
             'prediccionActual.modelo',
-            'prediccionActual.planes.recomendaciones',
+            'prediccionActual.planes.recomendaciones.factor',
+            'prediccionActual.planes.recomendaciones.contrafactual',
             'predicciones' => fn ($q) => $q->with('corte.periodo')->orderBy('corte_id'),
             'intervenciones' => fn ($q) => $q->with('tutor')->latest('fecha'),
         ]);

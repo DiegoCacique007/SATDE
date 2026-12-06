@@ -12,6 +12,7 @@ use App\Http\Controllers\AlumnoController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IntervencionController;
+use App\Http\Controllers\PlanIntervencionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route(auth()->check() ? 'inicio' : 'login'));
@@ -29,6 +30,11 @@ Route::middleware(['auth', 'role'])->group(function () {
     // --- Tutoría ---
     Route::get('/alumnos', [AlumnoController::class, 'index'])->name('alumnos.index');
     Route::get('/alumnos/{alumno}', [AlumnoController::class, 'show'])->name('alumnos.show');
+
+
+    Route::post('/alumnos/{alumno}/plan', [PlanIntervencionController::class, 'store'])->name('planes.store');
+    Route::put('/planes/{plan}', [PlanIntervencionController::class, 'update'])->name('planes.update');
+    Route::patch('/planes/{plan}/decision', [PlanIntervencionController::class, 'decidir'])->name('planes.decidir');
 
     Route::get('/alertas', [AlertaController::class, 'index'])->name('alertas.index');
     Route::patch('/alertas/vistas', [AlertaController::class, 'marcarTodas'])->name('alertas.vistas');
@@ -56,6 +62,7 @@ Route::middleware(['auth', 'role'])->group(function () {
         Route::put('/cortes/{corte}', [CorteController::class, 'update'])->name('cortes.update');
         Route::delete('/cortes/{corte}', [CorteController::class, 'destroy'])->name('cortes.destroy');
         Route::patch('/cortes/{corte}/actual', [CorteController::class, 'actual'])->name('cortes.actual');
+
 
         Route::resource('usuarios', UsuarioController::class)
             ->only(['index', 'store', 'update', 'destroy'])->parameters(['usuarios' => 'usuario']);

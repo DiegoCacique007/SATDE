@@ -40,9 +40,9 @@
         @foreach ($tabs as $clave => $nombre)
             <a href="{{ route('alumnos.show', [$alumno, 'tab' => $clave]) }}"
                @if ($tab === $clave) aria-current="page" @endif
-               @class(['flex min-h-11 items-center border-b-[3px] px-4 text-sm',
-                       'border-acento-600 font-semibold text-acento-800' => $tab === $clave,
-                       'border-transparent font-medium text-slate-600 hover:text-slate-900' => $tab !== $clave])>{{ $nombre }}</a>
+                @class(['flex min-h-11 items-center border-b-[3px] px-4 text-sm',
+                        'border-acento-600 font-semibold text-acento-800' => $tab === $clave,
+                        'border-transparent font-medium text-slate-600 hover:text-slate-900' => $tab !== $clave])>{{ $nombre }}</a>
         @endforeach
     </nav>
 
@@ -114,22 +114,38 @@
                     <span class="flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded-sm bg-orange-700"></span>Aumenta el riesgo</span>
                     <span class="flex items-center gap-1.5"><span class="h-3.5 w-3.5 rounded-sm bg-blue-600"></span>Disminuye el riesgo</span>
                 </div>
-                @php $maxImpacto = max(0.01, $factores->max(fn ($f) => abs($f->impacto))); @endphp
+                @php
+                    $puntos = $factores->mapWithKeys(fn ($f) => [$f->id => $prediccion->puntos($f->impacto)]);
+                    $maxPuntos = max(0.5, $puntos->map(fn ($v) => abs($v))->max());
+                    $cambioTotal = ($prediccion->probabilidad - ($prediccion->valor_base ?? 0)) * 100;
+                    $explicado = $puntos->sum();
+                @endphp
                 <div class="flex flex-col gap-2.5">
                     @foreach ($factores as $f)
-                        @php $ancho = round(abs($f->impacto) / $maxImpacto * 100); @endphp
-                        <div class="grid grid-cols-[240px_1fr_1fr_64px] items-center">
+                        @php
+                            $pts = $puntos[$f->id];
+                            $ancho = round(abs($pts) / $maxPuntos * 100);
+                        @endphp
+                        <div class="grid grid-cols-[minmax(0,1.4fr)_1fr_1fr_64px] items-center sm:grid-cols-[240px_1fr_1fr_64px]">
                             <span class="pr-3 text-sm">{{ $f->etiqueta }} <span class="text-slate-600">({{ $f->valor }})</span></span>
                             <div class="flex h-7 items-center justify-end border-r border-slate-400">
-                                @unless ($f->aumentaRiesgo())<div class="h-5 rounded-l bg-blue-600" style="width: {{ $ancho }}%"></div>@endunless
+                                @if ($pts < 0)<div class="h-5 rounded-l bg-blue-600" style="width: {{ $ancho }}%"></div>@endif
                             </div>
                             <div class="flex h-7 items-center">
-                                @if ($f->aumentaRiesgo())<div class="h-5 rounded-r bg-orange-700" style="width: {{ $ancho }}%"></div>@endif
+                                @if ($pts > 0)<div class="h-5 rounded-r bg-orange-700" style="width: {{ $ancho }}%"></div>@endif
                             </div>
-                            <span @class(['text-right text-sm font-semibold', 'text-orange-800' => $f->aumentaRiesgo(), 'text-blue-700' => ! $f->aumentaRiesgo()])>{{ $f->impacto > 0 ? '+' : '−' }}{{ abs(round($f->impacto * 100)) }} pts</span>
+                            <span @class(['text-right text-sm font-semibold tabular-nums', 'text-orange-800' => $pts > 0, 'text-blue-700' => $pts <= 0])>{{ $pts > 0 ? '+' : '−' }}{{ abs(round($pts)) }} pts</span>
                         </div>
                     @endforeach
                 </div>
+                @if ($prediccion->valor_base !== null)
+                    <p class="rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                        Del promedio ({{ round($prediccion->valor_base * 100) }} %) a su riesgo actual ({{ $prediccion->porcentaje() }} %) hay
+                        <b>{{ $cambioTotal >= 0 ? '+' : '−' }}{{ abs(round($cambioTotal)) }} puntos</b>.
+                        Estos {{ $factores->count() }} factores explican {{ $explicado >= 0 ? '+' : '−' }}{{ abs(round($explicado)) }};
+                        el resto se reparte entre variables con menos peso.
+                    </p>
+                @endif
             @endif
         </section>
     @endif
@@ -163,33 +179,121 @@
 
     {{-- Plan de intervención --}}
     @if ($tab === 'plan')
-        @php $plan = $prediccion?->planes->sortByDesc('id')->first(); @endphp
-        @if ($plan)
+        @php
+            $plan = $prediccion?->planes->sortByDesc('id')->first();
+            $vigente = $plan && $plan->estado !== 'descartado' ? $plan : null;
+            $tieneDatos = $prediccion && ($prediccion->factores->isNotEmpty() || $prediccion->contrafactuales->isNotEmpty());
+            $estados = [
+                'generado' => ['Pendiente de revisión', 'bg-amber-100 text-amber-800'],
+                'aceptado' => ['Aceptado', 'bg-green-100 text-green-800'],
+                'editado' => ['Editado y aceptado', 'bg-blue-100 text-blue-800'],
+            ];
+        @endphp
+
+        @if ($vigente)
             <section class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="font-display text-lg font-semibold">Plan de intervención</h2>
-                    <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{{ ucfirst($plan->estado) }} · {{ $plan->modelo_llm }}</span>
+                    <div>
+                        <h2 class="font-display text-lg font-semibold">Plan de intervención</h2>
+                        <p class="text-xs text-slate-600">
+                            Generado con {{ $vigente->modelo_llm }} el {{ $vigente->created_at->translatedFormat('d M Y, H:i') }}
+                            @if ($vigente->tiempo_respuesta_ms) · {{ round($vigente->tiempo_respuesta_ms / 1000, 1) }} s @endif
+                        </p>
+                    </div>
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $estados[$vigente->estado][1] }}">{{ $estados[$vigente->estado][0] }}</span>
                 </div>
-                @foreach ($plan->recomendaciones as $rec)
+
+                @foreach ($vigente->recomendaciones as $rec)
                     <div class="flex gap-3.5 rounded-xl border border-slate-200 p-4">
                         <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-acento-100 font-semibold text-acento-800">{{ $rec->orden }}</span>
-                        <div class="flex flex-col gap-1.5">
+                        <div class="flex min-w-0 flex-1 flex-col gap-1.5">
                             <h3 class="font-display font-semibold">{{ $rec->titulo }}</h3>
                             <p class="text-sm leading-relaxed text-slate-700">{{ $rec->detalle }}</p>
-                            <div class="flex flex-wrap gap-2 text-xs">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
                                 @if ($rec->plazo)<span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700">Plazo: {{ $rec->plazo }}</span>@endif
-                                <span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-orange-800">Fuente: {{ $rec->tipo_fuente === 'shap' ? 'factor SHAP' : 'escenario contrafactual' }}</span>
+                                <span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-orange-800">
+                                    @if ($rec->tipo_fuente === 'shap')
+                                        Atiende: {{ $rec->factor?->etiqueta ?? 'factor SHAP' }}
+                                    @else
+                                        Escenario: {{ $rec->contrafactual?->titulo ?? 'contrafactual' }}
+                                    @endif
+                                </span>
+                                @if ($vigente->estado === 'generado')
+                                    <label class="ml-auto flex items-center gap-1.5 text-slate-600">Calificación
+                                        <select name="calificaciones[{{ $rec->id }}]" form="form-decision" class="campo h-8 w-24 py-0 text-xs">
+                                            <option value="">—</option>
+                                            @for ($i = 5; $i >= 1; $i--)
+                                                <option value="{{ $i }}">{{ str_repeat('★', $i) }}</option>
+                                            @endfor
+                                        </select>
+                                    </label>
+                                @elseif ($rec->calificacion_tutor)
+                                    <span class="ml-auto text-amber-600" title="Calificación del tutor">{{ str_repeat('★', $rec->calificacion_tutor) }}</span>
+                                @endif
                             </div>
                         </div>
                     </div>
                 @endforeach
-                <p class="text-xs text-slate-600">Generado por IA a partir de los datos del sistema. Revísalo antes de aplicarlo.</p>
+
+                @if ($vigente->estado === 'generado')
+                    {{-- Revisión del tutor --}}
+                    <form method="POST" action="{{ route('planes.decidir', $vigente) }}" id="form-decision" class="flex flex-col gap-3 rounded-xl bg-slate-50 p-4">
+                        @csrf
+                        @method('PATCH')
+                        <label class="flex flex-col gap-1 text-sm font-medium text-slate-700">Notas para el expediente (opcional)
+                            <textarea name="notas_tutor" rows="2" maxlength="2000" class="campo py-2" placeholder="Por qué lo aceptas o descartas, ajustes que harás…">{{ old('notas_tutor') }}</textarea>
+                        </label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="submit" name="decision" value="aceptado" class="btn-primario">Aceptar plan</button>
+                            <button type="submit" name="decision" value="descartado" class="btn-secundario">Descartar</button>
+                        </div>
+                    </form>
+
+                    <details class="group rounded-xl border border-slate-200">
+                        <summary class="flex min-h-11 cursor-pointer items-center px-4 text-sm font-semibold text-acento-800">Editar recomendaciones antes de aceptar</summary>
+                        <form method="POST" action="{{ route('planes.update', $vigente) }}" class="flex flex-col gap-4 border-t border-slate-200 p-4">
+                            @csrf
+                            @method('PUT')
+                            @foreach ($vigente->recomendaciones as $rec)
+                                <fieldset class="flex flex-col gap-2">
+                                    <legend class="mb-1 text-sm font-semibold">Recomendación {{ $rec->orden }}</legend>
+                                    <input name="recomendaciones[{{ $rec->id }}][titulo]" value="{{ $rec->titulo }}" maxlength="150" required class="campo" aria-label="Título">
+                                    <textarea name="recomendaciones[{{ $rec->id }}][detalle]" rows="3" maxlength="2000" required class="campo py-2" aria-label="Detalle">{{ $rec->detalle }}</textarea>
+                                    <input name="recomendaciones[{{ $rec->id }}][plazo]" value="{{ $rec->plazo }}" maxlength="60" class="campo sm:w-64" placeholder="Plazo" aria-label="Plazo">
+                                </fieldset>
+                            @endforeach
+                            <button type="submit" class="btn-primario self-start">Guardar cambios y aceptar</button>
+                        </form>
+                    </details>
+                @else
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-4 text-sm">
+                        <p class="text-slate-700">
+                            Revisado el {{ $vigente->decidido_en?->translatedFormat('d M Y') }}.
+                            @if ($vigente->notas_tutor) <span class="text-slate-600">Notas: {{ $vigente->notas_tutor }}</span> @endif
+                        </p>
+                        <a href="{{ route('intervenciones.create', ['alumno' => $alumno->id]) }}" class="btn-secundario">Registrar intervención</a>
+                    </div>
+                @endif
+
+                <p class="text-xs text-slate-600">Generado por IA a partir de los factores y escenarios del alumno, sin datos personales. Revísalo antes de aplicarlo.</p>
             </section>
         @else
             <section class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
                 <h2 class="font-display text-lg font-semibold">Plan de intervención con IA</h2>
-                <p class="max-w-xl text-sm text-slate-600">Aquí el modelo de lenguaje redactará recomendaciones a partir de los factores y escenarios de este alumno. Se programa en un sprint posterior.</p>
-                <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-lg bg-slate-300 px-4 text-sm font-semibold text-slate-600">Generar plan con IA</button>
+                <p class="max-w-xl text-sm text-slate-600">
+                    La IA redacta recomendaciones a partir de los factores que suben el riesgo y de los escenarios de este alumno.
+                    Cada recomendación indica de qué dato sale, y tú decides si la aceptas, la editas o la descartas.
+                    @if ($plan) El plan anterior fue descartado; puedes generar uno nuevo. @endif
+                </p>
+                @if ($tieneDatos)
+                    <form method="POST" action="{{ route('planes.store', $alumno) }}"
+                          onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Generando… (puede tardar hasta un minuto)';">
+                        @csrf
+                        <button type="submit" class="btn-primario">Generar plan con IA</button>
+                    </form>
+                @else
+                    <p class="text-sm text-slate-500">Primero hay que calcular el riesgo de este alumno con el modelo de IA.</p>
+                @endif
             </section>
         @endif
     @endif
