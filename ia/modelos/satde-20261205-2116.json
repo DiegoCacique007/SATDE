@@ -1,0 +1,252 @@
+{
+  "version": "20261205-2116",
+  "algoritmo": "regresion_logistica",
+  "fecha_entrenamiento": "2026-12-05T21:16:46",
+  "dataset": "UCI 697 - Predict Students' Dropout and Academic Success",
+  "dataset_sha256": "037b6403d6bf6f5d99b47c5375403ddbca9158f7ea367163499f973908e6604c",
+  "n_alumnos": 4424,
+  "variables": [
+    "calificacion_admision",
+    "bachillerato_promedio",
+    "turno_diurno",
+    "adeudo",
+    "colegiatura_al_corriente",
+    "becado",
+    "s1_inscritas",
+    "s1_evaluaciones",
+    "s1_aprobadas",
+    "s1_promedio",
+    "s1_sin_evaluar",
+    "s2_inscritas",
+    "s2_evaluaciones",
+    "s2_aprobadas",
+    "s2_promedio",
+    "s2_sin_evaluar",
+    "orden_solicitud",
+    "primera_opcion",
+    "ingreso_otra_fase",
+    "ingreso_cambio_carrera",
+    "s1_tasa_aprobacion",
+    "s2_tasa_aprobacion",
+    "cambio_promedio",
+    "cambio_aprobacion",
+    "s2_sin_evaluaciones"
+  ],
+  "umbral": 0.32,
+  "comparacion_cv": {
+    "regresion_logistica": {
+      "recall": 0.7942,
+      "f1": 0.7743,
+      "f2": 0.7861,
+      "auc": 0.9073
+    },
+    "random_forest": {
+      "recall": 0.7546,
+      "f1": 0.7764,
+      "f2": 0.7632,
+      "auc": 0.9121
+    },
+    "xgboost": {
+      "recall": 0.7766,
+      "f1": 0.7756,
+      "f2": 0.7761,
+      "auc": 0.9054
+    }
+  },
+  "sin_mitigacion": {
+    "umbral": 0.28,
+    "metricas_prueba": {
+      "recall": 0.9085,
+      "precision": 0.6402,
+      "f1": 0.7511,
+      "f2": 0.8382,
+      "auc_roc": 0.9237,
+      "auc_pr": 0.8914,
+      "matriz_confusion": {
+        "vn": 456,
+        "fp": 145,
+        "fn": 26,
+        "vp": 258
+      }
+    },
+    "equidad": {
+      "genero": {
+        "grupos": {
+          "hombre": {
+            "n": 321,
+            "recall": 0.9384
+          },
+          "mujer": {
+            "n": 564,
+            "recall": 0.8768
+          }
+        },
+        "diferencia_recall": 0.0615,
+        "ic95": [
+          0.0066,
+          0.1302
+        ],
+        "cumple": true
+      },
+      "edad_ingreso": {
+        "grupos": {
+          "21-25": {
+            "n": 157,
+            "recall": 0.9464
+          },
+          ">25": {
+            "n": 215,
+            "recall": 0.9524
+          },
+          "≤20": {
+            "n": 513,
+            "recall": 0.8333
+          }
+        },
+        "diferencia_recall": 0.119,
+        "ic95": [
+          0.0548,
+          0.2139
+        ],
+        "cumple": false
+      },
+      "estado_civil": {
+        "grupos": {
+          "otro": {
+            "n": 110,
+            "recall": 0.9138
+          },
+          "soltero": {
+            "n": 775,
+            "recall": 0.9071
+          }
+        },
+        "diferencia_recall": 0.0067,
+        "ic95": [
+          0.0011,
+          0.0968
+        ],
+        "cumple": true
+      },
+      "foraneo": {
+        "grupos": {
+          "foráneo": {
+            "n": 500,
+            "recall": 0.8803
+          },
+          "local": {
+            "n": 385,
+            "recall": 0.9366
+          }
+        },
+        "diferencia_recall": 0.0563,
+        "ic95": [
+          0.003,
+          0.1244
+        ],
+        "cumple": true
+      }
+    }
+  },
+  "mitigacion": {
+    "variable": "edad_ingreso",
+    "metodo": "reponderacion guiada por auditoria",
+    "factores": {
+      "21-25": 1.1194,
+      ">25": 1.0,
+      "≤20": 1.5362
+    }
+  },
+  "metricas_prueba": {
+    "recall": 0.8908,
+    "precision": 0.6711,
+    "f1": 0.7655,
+    "f2": 0.8361,
+    "auc_roc": 0.9227,
+    "auc_pr": 0.8898,
+    "matriz_confusion": {
+      "vn": 477,
+      "fp": 124,
+      "fn": 31,
+      "vp": 253
+    }
+  },
+  "equidad": {
+    "genero": {
+      "grupos": {
+        "hombre": {
+          "n": 321,
+          "recall": 0.9247
+        },
+        "mujer": {
+          "n": 564,
+          "recall": 0.8551
+        }
+      },
+      "diferencia_recall": 0.0696,
+      "ic95": [
+        0.0091,
+        0.1429
+      ],
+      "cumple": true
+    },
+    "edad_ingreso": {
+      "grupos": {
+        "21-25": {
+          "n": 157,
+          "recall": 0.9464
+        },
+        ">25": {
+          "n": 215,
+          "recall": 0.9206
+        },
+        "≤20": {
+          "n": 513,
+          "recall": 0.8235
+        }
+      },
+      "diferencia_recall": 0.1229,
+      "ic95": [
+        0.0503,
+        0.219
+      ],
+      "cumple": false
+    },
+    "estado_civil": {
+      "grupos": {
+        "otro": {
+          "n": 110,
+          "recall": 0.8621
+        },
+        "soltero": {
+          "n": 775,
+          "recall": 0.8982
+        }
+      },
+      "diferencia_recall": 0.0362,
+      "ic95": [
+        0.0019,
+        0.1335
+      ],
+      "cumple": true
+    },
+    "foraneo": {
+      "grupos": {
+        "foráneo": {
+          "n": 500,
+          "recall": 0.8592
+        },
+        "local": {
+          "n": 385,
+          "recall": 0.9225
+        }
+      },
+      "diferencia_recall": 0.0634,
+      "ic95": [
+        0.004,
+        0.1326
+      ],
+      "cumple": true
+    }
+  }
+}
