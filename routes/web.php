@@ -11,6 +11,7 @@ use App\Http\Controllers\AlertaController;
 use App\Http\Controllers\AlumnoController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EquidadController;
 use App\Http\Controllers\IntervencionController;
 use App\Http\Controllers\PlanIntervencionController;
 use Illuminate\Support\Facades\Route;
@@ -29,8 +30,8 @@ Route::middleware(['auth', 'role'])->group(function () {
 
     // --- Tutoría ---
     Route::get('/alumnos', [AlumnoController::class, 'index'])->name('alumnos.index');
-    Route::get('/alumnos/{alumno}', [AlumnoController::class, 'show'])->name('alumnos.show');
 
+    Route::get('/alumnos/{alumno}', [AlumnoController::class, 'show'])->name('alumnos.show');
 
     Route::post('/alumnos/{alumno}/plan', [PlanIntervencionController::class, 'store'])->name('planes.store');
     Route::put('/planes/{plan}', [PlanIntervencionController::class, 'update'])->name('planes.update');
@@ -48,7 +49,7 @@ Route::middleware(['auth', 'role'])->group(function () {
     // --- Coordinación ---
     Route::middleware('role:coordinador,admin')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-        Route::view('/equidad', 'proximamente', ['titulo' => 'Panel de equidad', 'sprint' => 5])->name('equidad.index');
+        Route::get('/equidad', [EquidadController::class, 'index'])->name('equidad.index');
     });
 
     // --- Administración: un controlador y una vista por módulo ---
