@@ -1,0 +1,328 @@
+{
+  "alumno_1698": {
+    "probabilidad": 0.9442,
+    "en_riesgo": true,
+    "valor_base": -0.1851,
+    "factores": [
+      {
+        "orden": 1,
+        "variable": "s2_aprobadas",
+        "etiqueta": "Materias aprobadas (2.º semestre)",
+        "valor": 0.0,
+        "contribucion": 1.4388,
+        "direccion": "sube"
+      },
+      {
+        "orden": 2,
+        "variable": "s2_tasa_aprobacion",
+        "etiqueta": "Proporción aprobada (2.º semestre)",
+        "valor": 0.0,
+        "contribucion": 0.819,
+        "direccion": "sube"
+      },
+      {
+        "orden": 3,
+        "variable": "cambio_promedio",
+        "etiqueta": "Cambio de promedio entre semestres",
+        "valor": -16.14,
+        "contribucion": 0.7556,
+        "direccion": "sube"
+      },
+      {
+        "orden": 4,
+        "variable": "cambio_aprobacion",
+        "etiqueta": "Cambio en la proporción aprobada",
+        "valor": -1.0,
+        "contribucion": 0.6615,
+        "direccion": "sube"
+      },
+      {
+        "orden": 5,
+        "variable": "s2_inscritas",
+        "etiqueta": "Materias inscritas (2.º semestre)",
+        "valor": 8.0,
+        "contribucion": 0.4599,
+        "direccion": "sube"
+      },
+      {
+        "orden": 6,
+        "variable": "s1_aprobadas",
+        "etiqueta": "Materias aprobadas (1.er semestre)",
+        "valor": 7.0,
+        "contribucion": -0.3879,
+        "direccion": "baja"
+      }
+    ],
+    "escenarios": [
+      {
+        "probabilidad_nueva": 0.17,
+        "cambios": [
+          {
+            "variable": "s2_aprobadas",
+            "etiqueta": "Materias aprobadas (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 7.0
+          },
+          {
+            "variable": "s2_promedio",
+            "etiqueta": "Promedio (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 10.0
+          }
+        ]
+      },
+      {
+        "probabilidad_nueva": 0.2597,
+        "cambios": [
+          {
+            "variable": "s2_aprobadas",
+            "etiqueta": "Materias aprobadas (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 6.0
+          },
+          {
+            "variable": "s2_promedio",
+            "etiqueta": "Promedio (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 10.6
+          }
+        ]
+      },
+      {
+        "probabilidad_nueva": 0.2513,
+        "cambios": [
+          {
+            "variable": "becado",
+            "etiqueta": "Tiene beca",
+            "valor_actual": 0.0,
+            "valor_nuevo": 1.0
+          },
+          {
+            "variable": "s2_aprobadas",
+            "etiqueta": "Materias aprobadas (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 5.0
+          },
+          {
+            "variable": "s2_promedio",
+            "etiqueta": "Promedio (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 10.0
+          }
+        ]
+      }
+    ]
+  },
+  "alumno_871": {
+    "probabilidad": 0.8228,
+    "en_riesgo": true,
+    "valor_base": -0.1851,
+    "factores": [
+      {
+        "orden": 1,
+        "variable": "s2_aprobadas",
+        "etiqueta": "Materias aprobadas (2.º semestre)",
+        "valor": 2.0,
+        "contribucion": 0.7901,
+        "direccion": "sube"
+      },
+      {
+        "orden": 2,
+        "variable": "s1_aprobadas",
+        "etiqueta": "Materias aprobadas (1.er semestre)",
+        "valor": 1.0,
+        "contribucion": 0.627,
+        "direccion": "sube"
+      },
+      {
+        "orden": 3,
+        "variable": "s1_tasa_aprobacion",
+        "etiqueta": "Proporción aprobada (1.er semestre)",
+        "valor": 0.2,
+        "contribucion": 0.5868,
+        "direccion": "sube"
+      },
+      {
+        "orden": 4,
+        "variable": "s2_tasa_aprobacion",
+        "etiqueta": "Proporción aprobada (2.º semestre)",
+        "valor": 0.4,
+        "contribucion": 0.3229,
+        "direccion": "sube"
+      },
+      {
+        "orden": 5,
+        "variable": "s2_inscritas",
+        "etiqueta": "Materias inscritas (2.º semestre)",
+        "valor": 5.0,
+        "contribucion": -0.3205,
+        "direccion": "baja"
+      },
+      {
+        "orden": 6,
+        "variable": "colegiatura_al_corriente",
+        "etiqueta": "Colegiatura al corriente",
+        "valor": 1.0,
+        "contribucion": -0.2694,
+        "direccion": "baja"
+      }
+    ],
+    "escenarios": [
+      {
+        "probabilidad_nueva": 0.226,
+        "cambios": [
+          {
+            "variable": "becado",
+            "etiqueta": "Tiene beca",
+            "valor_actual": 0.0,
+            "valor_nuevo": 1.0
+          },
+          {
+            "variable": "s2_aprobadas",
+            "etiqueta": "Materias aprobadas (2.º semestre)",
+            "valor_actual": 2.0,
+            "valor_nuevo": 5.0
+          }
+        ]
+      }
+    ]
+  },
+  "alumno_2448": {
+    "probabilidad": 0.995,
+    "en_riesgo": true,
+    "valor_base": -0.1851,
+    "factores": [
+      {
+        "orden": 1,
+        "variable": "colegiatura_al_corriente",
+        "etiqueta": "Colegiatura al corriente",
+        "valor": 0.0,
+        "contribucion": 1.9882,
+        "direccion": "sube"
+      },
+      {
+        "orden": 2,
+        "variable": "s2_aprobadas",
+        "etiqueta": "Materias aprobadas (2.º semestre)",
+        "valor": 0.0,
+        "contribucion": 1.4388,
+        "direccion": "sube"
+      },
+      {
+        "orden": 3,
+        "variable": "s1_tasa_aprobacion",
+        "etiqueta": "Proporción aprobada (1.er semestre)",
+        "valor": 0.0,
+        "contribucion": 0.8226,
+        "direccion": "sube"
+      },
+      {
+        "orden": 4,
+        "variable": "s2_tasa_aprobacion",
+        "etiqueta": "Proporción aprobada (2.º semestre)",
+        "valor": 0.0,
+        "contribucion": 0.819,
+        "direccion": "sube"
+      },
+      {
+        "orden": 5,
+        "variable": "s1_aprobadas",
+        "etiqueta": "Materias aprobadas (1.er semestre)",
+        "valor": 0.0,
+        "contribucion": 0.7961,
+        "direccion": "sube"
+      },
+      {
+        "orden": 6,
+        "variable": "adeudo",
+        "etiqueta": "Tiene adeudos con la escuela",
+        "valor": 1.0,
+        "contribucion": 0.4553,
+        "direccion": "sube"
+      }
+    ],
+    "escenarios": [
+      {
+        "probabilidad_nueva": 0.2586,
+        "cambios": [
+          {
+            "variable": "colegiatura_al_corriente",
+            "etiqueta": "Colegiatura al corriente",
+            "valor_actual": 0.0,
+            "valor_nuevo": 1.0
+          },
+          {
+            "variable": "s2_aprobadas",
+            "etiqueta": "Materias aprobadas (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 5.0
+          },
+          {
+            "variable": "s2_promedio",
+            "etiqueta": "Promedio (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 12.0
+          }
+        ]
+      },
+      {
+        "probabilidad_nueva": 0.1682,
+        "cambios": [
+          {
+            "variable": "colegiatura_al_corriente",
+            "etiqueta": "Colegiatura al corriente",
+            "valor_actual": 0.0,
+            "valor_nuevo": 1.0
+          },
+          {
+            "variable": "becado",
+            "etiqueta": "Tiene beca",
+            "valor_actual": 0.0,
+            "valor_nuevo": 1.0
+          },
+          {
+            "variable": "s2_aprobadas",
+            "etiqueta": "Materias aprobadas (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 5.0
+          },
+          {
+            "variable": "s2_promedio",
+            "etiqueta": "Promedio (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 10.0
+          }
+        ]
+      },
+      {
+        "probabilidad_nueva": 0.256,
+        "cambios": [
+          {
+            "variable": "colegiatura_al_corriente",
+            "etiqueta": "Colegiatura al corriente",
+            "valor_actual": 0.0,
+            "valor_nuevo": 1.0
+          },
+          {
+            "variable": "becado",
+            "etiqueta": "Tiene beca",
+            "valor_actual": 0.0,
+            "valor_nuevo": 1.0
+          },
+          {
+            "variable": "s2_aprobadas",
+            "etiqueta": "Materias aprobadas (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 4.0
+          },
+          {
+            "variable": "s2_promedio",
+            "etiqueta": "Promedio (2.º semestre)",
+            "valor_actual": 0.0,
+            "valor_nuevo": 13.9
+          }
+        ]
+      }
+    ]
+  }
+}
