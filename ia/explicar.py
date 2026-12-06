@@ -117,7 +117,7 @@ def escenarios_dice(modelo: ModeloSATDE, fila: pd.DataFrame, entrenamiento: pd.D
     resultado = explicador.generate_counterfactuals(
         fila[CRUDAS], total_CFs=cantidad * 3, desired_class=0,
         features_to_vary=VARIABLES_MODIFICABLES,
-        permitted_range=rangos_permitidos(alumno),
+                permitted_range={v: r for v, r in rangos_permitidos(alumno).items() if v in VARIABLES_MODIFICABLES},
         stopping_threshold=modelo.umbral, random_seed=SEMILLA,
     )
     candidatos = resultado.cf_examples_list[0].final_cfs_df

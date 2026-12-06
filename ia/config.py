@@ -70,20 +70,19 @@ VARIABLES_MODELO = [
 # Modos de ingreso del dataset de UCI que sí se usan. Se EXCLUYEN a propósito los que
 # delatan la edad (39 = mayores de 23 años; 7, 44, 53 = ya tenían otro título), porque
 # serían un sustituto de una variable protegida.
-MODOS_OTRA_FASE = [17, 18]            # entró en 2.ª o 3.ª fase: probablemente no era su opción ideal
+MODOS_OTRA_FASE = [17, 18]               # entró en 2.ª o 3.ª fase: probablemente no era su opción ideal
 MODOS_CAMBIO_CARRERA = [42, 43, 51, 57]  # traslado o cambio de carrera/institución
 
 # Variables protegidas: NUNCA entran al modelo; solo sirven para auditar la equidad.
 VARIABLES_PROTEGIDAS = ["genero", "edad_ingreso", "estado_civil", "foraneo",
                         "escolaridad_madre", "escolaridad_padre"]
 
-# Variables que DiCE puede mover en los escenarios (lo que el alumno o la escuela pueden cambiar).
-# Debe coincidir con la lista blanca del CHECK de contrafactual_cambios.
-# Variables que DiCE puede mover en los escenarios: solo lo que todavía se puede cambiar.
-# El 1.er semestre ya pasó, así que no se toca; las derivadas (tasas, cambios) se recalculan solas.
+# Variables que DiCE puede mover en los escenarios: solo lo que todavía se puede cambiar
+# y que SATDE guarda. El 1.er semestre ya pasó, así que no se toca; las derivadas
+# (tasas, cambios) se recalculan solas.
 VARIABLES_MODIFICABLES = [
     "colegiatura_al_corriente", "adeudo", "becado",
-    "s2_evaluaciones", "s2_aprobadas", "s2_promedio",
+    "s2_aprobadas", "s2_promedio",
 ]
 
 # Nombres legibles para el tutor (se muestran en la ficha del alumno)
@@ -111,7 +110,6 @@ ETIQUETAS = {
     "s1_tasa_aprobacion": "Proporción aprobada (1.er semestre)",
     "s2_tasa_aprobacion": "Proporción aprobada (2.º semestre)",
     "cambio_promedio": "Cambio de promedio entre semestres",
-
     "cambio_aprobacion": "Cambio en la proporción aprobada",
     "s2_sin_evaluaciones": "Inscrito sin presentar evaluaciones (2.º semestre)",
 }

@@ -5,3 +5,4 @@ xgboost
 joblib
 ucimlrepo
 dice-ml
+flask
