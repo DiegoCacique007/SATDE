@@ -1,5 +1,6 @@
 <?php
-
+use App\Http\Controllers\AlertaController;
+use App\Http\Controllers\IntervencionController;
 use App\Http\Controllers\Admin\AlumnoCatalogoController;
 use App\Http\Controllers\Admin\CargaDatosController;
 use App\Http\Controllers\Admin\CarreraController;
@@ -26,8 +27,14 @@ Route::middleware(['auth', 'role'])->group(function () {
     // --- Tutoría ---
     Route::get('/alumnos', [AlumnoController::class, 'index'])->name('alumnos.index');
     Route::get('/alumnos/{alumno}', [AlumnoController::class, 'show'])->name('alumnos.show');
-    Route::view('/alertas', 'proximamente', ['titulo' => 'Alertas', 'sprint' => 4])->name('alertas.index');
-    Route::view('/intervenciones/nueva', 'proximamente', ['titulo' => 'Registrar intervención', 'sprint' => 4])->name('intervenciones.create');
+    Route::get('/alertas', [AlertaController::class, 'index'])->name('alertas.index');
+    Route::patch('/alertas/vistas', [AlertaController::class, 'marcarTodas'])->name('alertas.vistas');
+    Route::get('/alertas/{alerta}/abrir', [AlertaController::class, 'abrir'])->name('alertas.abrir');
+    Route::patch('/alertas/{alerta}/vista', [AlertaController::class, 'marcarVista'])->name('alertas.vista');
+
+    Route::get('/intervenciones/nueva', [IntervencionController::class, 'create'])->name('intervenciones.create');
+    Route::resource('intervenciones', IntervencionController::class)
+        ->only(['index', 'store', 'update', 'destroy'])->parameters(['intervenciones' => 'intervencion']);
 
     // --- Coordinación ---
     Route::middleware('role:coordinador,admin')->group(function () {

@@ -19,7 +19,7 @@
     {{-- ===================== MENÚ LATERAL ===================== --}}
     {{-- Celular: cajón oculto que se abre con ☰ · Laptop: fijo a la izquierda --}}
     <aside id="sidebar" aria-label="Menú principal"
-           class="fixed inset-y-0 left-0 z-40 w-[264px] -translate-x-full overflow-y-auto bg-slate-900 shadow-2xl transition-transform duration-200 ease-out
+           class="fixed inset-y-0 left-0 z-40 w-[264px] -translate-x-full overflow-y-auto bg-[#0E1C45] shadow-2xl transition-transform duration-200 ease-out
                   lg:sticky lg:top-0 lg:h-screen lg:w-[232px] lg:flex-none lg:translate-x-0 lg:shadow-none">
         <button type="button" id="cerrar-menu" aria-label="Cerrar menú"
                 class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white lg:hidden">

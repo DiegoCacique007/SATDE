@@ -31,7 +31,7 @@
                     @endif
                 </x-badge-riesgo>
             </div>
-            <a href="{{ route('intervenciones.create') }}" class="flex min-h-11 items-center rounded-lg bg-acento-600 px-4 text-sm font-semibold text-white hover:bg-acento-800">Registrar intervención</a>
+            <a href="{{ route('intervenciones.create', ['alumno' => $alumno->id]) }}" class="flex min-h-11 items-center rounded-lg bg-acento-600 px-4 text-sm font-semibold text-white hover:bg-acento-800">Registrar intervención</a>
         </div>
     </section>
 

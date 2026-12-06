@@ -92,3 +92,6 @@ sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => 
 
 // Si agrandas la ventana con el menú abierto, se limpia el estado
 window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) menu(false); });
+
+// Abrir un modal al cargar la página (por ejemplo, "Registrar intervención" desde la ficha)
+document.querySelectorAll('[data-abrir-al-cargar]').forEach((boton) => abrirModal(boton));

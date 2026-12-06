@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
-
+use Illuminate\Database\Eloquent\Builder;
 class Alumno extends Model
 {
     use SoftDeletes;
@@ -35,7 +35,14 @@ class Alumno extends Model
             $alumno->codigo_anonimo = $codigo;
         });
     }
-
+    public function scopeVisiblesPara(Builder $query, User $user): Builder
+    {
+        return match ($user->rol) {
+            'admin' => $query,
+            'coordinador' => $query->where('alumnos.carrera_id', $user->carrera_id),
+            default => $query->whereHas('asignacionVigente', fn ($a) => $a->where('tutor_id', $user->id)),
+        };
+    }
     public function carrera(): BelongsTo
     {
         return $this->belongsTo(Carrera::class);
