@@ -13,16 +13,16 @@
     <a href="{{ route('alumnos.index') }}" class="self-start text-sm text-acento-600 hover:underline">← Volver a la lista</a>
 
     {{-- Encabezado --}}
-    <section class="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-slate-200 bg-white p-5">
-        <div class="flex items-center gap-4">
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-acento-100 font-display text-xl font-semibold text-acento-800">{{ $alumno->iniciales() }}</span>
-            <div>
-                <h2 class="font-display text-2xl font-semibold">{{ $alumno->nombre }}</h2>
+    <section class="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
+        <div class="flex min-w-0 items-center gap-4">
+            <span class="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-acento-100 font-display text-lg font-semibold text-acento-800 sm:h-14 sm:w-14 sm:text-xl">{{ $alumno->iniciales() }}</span>
+            <div class="min-w-0">
+                <h2 class="font-display text-xl font-semibold sm:text-2xl">{{ $alumno->nombre }}</h2>
                 <p class="text-sm text-slate-600">{{ $alumno->matricula }} · {{ $alumno->carrera->clave }} · {{ $alumno->semestre }}° semestre · Tutor: {{ $alumno->asignacionVigente?->tutor?->name ?? 'Sin asignar' }}</p>
             </div>
         </div>
-        <div class="flex flex-wrap items-center gap-5">
-            <div class="flex flex-col items-end">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4 sm:justify-end sm:gap-5 sm:border-0 sm:pt-0">
+            <div class="flex flex-col items-start sm:items-end">
                 <span class="text-xs text-slate-600">Probabilidad de abandono</span>
                 <span class="font-display text-4xl font-semibold leading-tight {{ $colorPct }}">{{ $pct !== null ? $pct.' %' : '—' }}</span>
                 <x-badge-riesgo :nivel="$prediccion?->nivel">
@@ -30,17 +30,18 @@
                         Riesgo {{ $prediccion->nivel }} @if ($cambio !== null) ·{{ $cambio > 0 ? '▲ +'.$cambio : ($cambio < 0 ? '▼ '.$cambio : 'sin cambio') }} pts @endif
                     @endif
                 </x-badge-riesgo>
+
             </div>
-            <a href="{{ route('intervenciones.create', ['alumno' => $alumno->id]) }}" class="flex min-h-11 items-center rounded-lg bg-acento-600 px-4 text-sm font-semibold text-white hover:bg-acento-800">Registrar intervención</a>
+            <a href="{{ route('intervenciones.create', ['alumno' => $alumno->id]) }}" class="btn-primario w-full sm:w-auto">Registrar intervención</a>
         </div>
     </section>
 
     {{-- Pestañas --}}
-    <nav aria-label="Secciones de la ficha" class="flex flex-wrap gap-1 border-b border-slate-200">
+    <nav aria-label="Secciones de la ficha" class="-mx-4 flex gap-1 overflow-x-auto border-b border-slate-200 px-4 sm:mx-0 sm:px-0">
         @foreach ($tabs as $clave => $nombre)
             <a href="{{ route('alumnos.show', [$alumno, 'tab' => $clave]) }}"
                @if ($tab === $clave) aria-current="page" @endif
-                @class(['flex min-h-11 items-center border-b-[3px] px-4 text-sm',
+                @class(['flex min-h-11 flex-none items-center whitespace-nowrap border-b-[3px] px-3 text-sm sm:px-4',
                         'border-acento-600 font-semibold text-acento-800' => $tab === $clave,
                         'border-transparent font-medium text-slate-600 hover:text-slate-900' => $tab !== $clave])>{{ $nombre }}</a>
         @endforeach
@@ -52,7 +53,7 @@
             <section class="flex flex-[1_1_420px] flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5">
                 <h2 class="font-display text-lg font-semibold">Datos académicos</h2>
                 @if ($r)
-                    <dl class="grid grid-cols-3 gap-4">
+                    <dl class="grid grid-cols-2 gap-4 sm:grid-cols-3">
                         @foreach ([
                             'Promedio general' => $r->promedio_general,
                             'Materias reprobadas' => $r->materias_reprobadas,
@@ -62,6 +63,7 @@
                             'Trabaja' => $r->trabaja_horas_semana ? $r->trabaja_horas_semana.' h/semana' : 'No',
                             'Puntaje de admisión' => $alumno->puntaje_admision ? $alumno->puntaje_admision.' / 100' : '—',
                             'Créditos aprobados' => $r->creditos_aprobados,
+
                             'Asesorías (h/semana)' => $r->asesorias_horas,
                         ] as $etiqueta => $valor)
                             <div>
@@ -80,7 +82,7 @@
                 @if ($alumno->predicciones->isEmpty())
                     <p class="text-sm text-slate-600">Sin predicciones todavía.</p>
                 @else
-                    <div class="flex h-44 items-end gap-6 border-b border-slate-300 px-3">
+                    <div class="flex h-44 items-end gap-3 border-b border-slate-300 px-3 sm:gap-6">
                         @foreach ($alumno->predicciones as $p)
                             @php $c = match ($p->nivel) { 'alto' => 'bg-orange-700', 'medio' => 'bg-amber-600', default => 'bg-green-600' }; @endphp
                             <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
@@ -89,11 +91,12 @@
                             </div>
                         @endforeach
                     </div>
-                    <div class="flex gap-6 px-3">
+                    <div class="flex gap-3 px-3 sm:gap-6">
                         @foreach ($alumno->predicciones as $p)
                             <span class="flex-1 text-center text-xs text-slate-600">{{ $p->corte->nombre() }}</span>
                         @endforeach
                     </div>
+
                 @endif
             </section>
         </div>
@@ -101,7 +104,7 @@
 
     {{-- ¿Por qué está en riesgo? --}}
     @if ($tab === 'porque')
-        <section class="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-5">
+        <section class="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
             <div>
                 <h2 class="font-display text-lg font-semibold">¿Por qué está en riesgo?</h2>
                 <p class="mt-1 text-sm text-slate-600">Cada barra muestra cuántos puntos sube o baja la probabilidad respecto al promedio{{ $prediccion?->valor_base ? ' ('.round($prediccion->valor_base * 100).' %)' : '' }}. Calculado con SHAP{{ $prediccion?->modelo ? ' sobre el modelo '.$prediccion->modelo->algoritmo.' '.$prediccion->modelo->version : '' }}.</p>
@@ -126,6 +129,7 @@
                             $pts = $puntos[$f->id];
                             $ancho = round(abs($pts) / $maxPuntos * 100);
                         @endphp
+
                         <div class="grid grid-cols-[minmax(0,1.4fr)_1fr_1fr_64px] items-center sm:grid-cols-[240px_1fr_1fr_64px]">
                             <span class="pr-3 text-sm">{{ $f->etiqueta }} <span class="text-slate-600">({{ $f->valor }})</span></span>
                             <div class="flex h-7 items-center justify-end border-r border-slate-400">
@@ -158,6 +162,7 @@
                 <p class="mt-1 text-sm text-slate-600">Cambios mínimos y alcanzables que bajarían el riesgo. Nunca usan edad, género, estado civil ni lugar de origen.</p>
             </div>
             @if (! $prediccion || $prediccion->contrafactuales->isEmpty())
+
                 <p class="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">Los escenarios se generan con DiCE al ejecutar el modelo de IA. El simulador interactivo llega en un sprint posterior.</p>
             @else
                 <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4">
@@ -190,6 +195,7 @@
             ];
         @endphp
 
+
         @if ($vigente)
             <section class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
@@ -204,7 +210,7 @@
                 </div>
 
                 @foreach ($vigente->recomendaciones as $rec)
-                    <div class="flex gap-3.5 rounded-xl border border-slate-200 p-4">
+                    <div class="flex gap-3 rounded-xl border border-slate-200 p-3 sm:gap-3.5 sm:p-4">
                         <span class="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-acento-100 font-semibold text-acento-800">{{ $rec->orden }}</span>
                         <div class="flex min-w-0 flex-1 flex-col gap-1.5">
                             <h3 class="font-display font-semibold">{{ $rec->titulo }}</h3>
@@ -222,6 +228,7 @@
                                     <label class="ml-auto flex items-center gap-1.5 text-slate-600">Calificación
                                         <select name="calificaciones[{{ $rec->id }}]" form="form-decision" class="campo h-8 w-24 py-0 text-xs">
                                             <option value="">—</option>
+
                                             @for ($i = 5; $i >= 1; $i--)
                                                 <option value="{{ $i }}">{{ str_repeat('★', $i) }}</option>
                                             @endfor
@@ -244,8 +251,8 @@
                             <textarea name="notas_tutor" rows="2" maxlength="2000" class="campo py-2" placeholder="Por qué lo aceptas o descartas, ajustes que harás…">{{ old('notas_tutor') }}</textarea>
                         </label>
                         <div class="flex flex-wrap gap-2">
-                            <button type="submit" name="decision" value="aceptado" class="btn-primario">Aceptar plan</button>
-                            <button type="submit" name="decision" value="descartado" class="btn-secundario">Descartar</button>
+                            <button type="submit" name="decision" value="aceptado" class="btn-primario flex-1 sm:flex-none">Aceptar plan</button>
+                            <button type="submit" name="decision" value="descartado" class="btn-secundario flex-1 sm:flex-none">Descartar</button>
                         </div>
                     </form>
 
@@ -254,6 +261,7 @@
                         <form method="POST" action="{{ route('planes.update', $vigente) }}" class="flex flex-col gap-4 border-t border-slate-200 p-4">
                             @csrf
                             @method('PUT')
+
                             @foreach ($vigente->recomendaciones as $rec)
                                 <fieldset class="flex flex-col gap-2">
                                     <legend class="mb-1 text-sm font-semibold">Recomendación {{ $rec->orden }}</legend>
@@ -262,7 +270,7 @@
                                     <input name="recomendaciones[{{ $rec->id }}][plazo]" value="{{ $rec->plazo }}" maxlength="60" class="campo sm:w-64" placeholder="Plazo" aria-label="Plazo">
                                 </fieldset>
                             @endforeach
-                            <button type="submit" class="btn-primario self-start">Guardar cambios y aceptar</button>
+                            <button type="submit" class="btn-primario w-full sm:w-auto sm:self-start">Guardar cambios y aceptar</button>
                         </form>
                     </details>
                 @else
@@ -278,7 +286,7 @@
                 <p class="text-xs text-slate-600">Generado por IA a partir de los factores y escenarios del alumno, sin datos personales. Revísalo antes de aplicarlo.</p>
             </section>
         @else
-            <section class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+            <section class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-10">
                 <h2 class="font-display text-lg font-semibold">Plan de intervención con IA</h2>
                 <p class="max-w-xl text-sm text-slate-600">
                     La IA redacta recomendaciones a partir de los factores que suben el riesgo y de los escenarios de este alumno.
@@ -286,6 +294,7 @@
                     @if ($plan) El plan anterior fue descartado; puedes generar uno nuevo. @endif
                 </p>
                 @if ($tieneDatos)
+
                     <form method="POST" action="{{ route('planes.store', $alumno) }}"
                           onsubmit="const b = this.querySelector('button'); b.disabled = true; b.textContent = 'Generando… (puede tardar hasta un minuto)';">
                         @csrf
@@ -318,6 +327,7 @@
                     <div class="flex flex-col gap-0.5 pb-4">
                         <span class="text-xs text-slate-600">{{ $e['fecha']?->translatedFormat('d M Y') }}</span>
                         <span class="font-semibold">{{ $e['titulo'] }}</span>
+
                         <span class="text-sm text-slate-700">{{ $e['detalle'] }}</span>
                     </div>
                 </div>

@@ -40,7 +40,40 @@
         @apply border-b border-slate-100 px-3 py-3 text-sm;
     }
 }
-/* Textura de grano fino para fondos con degradado */
+
+/* Textura de grano para fondos oscuros (login y paneles) */
 .textura-grano {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===================== Responsivo (celular, menos de 640 px) ===================== */
+@media (max-width: 639px) {
+    /* En los formularios en ventana, los campos van uno debajo de otro */
+    dialog .grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    /* Tablas más compactas para que quepa más información */
+    .tabla th,
+    .tabla td {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    /* Evita que iOS haga zoom al tocar un campo (necesita al menos 16 px) */
+    .campo,
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* Las tablas que no caben se desplazan de lado; esta sombra avisa que hay más contenido */
+.overflow-x-auto:has(> table) {
+    background:
+        linear-gradient(to right, white 30%, rgba(255, 255, 255, 0)) left center / 24px 100% no-repeat local,
+        linear-gradient(to left, white 30%, rgba(255, 255, 255, 0)) right center / 24px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.12), transparent) left center / 10px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.12), transparent) right center / 10px 100% no-repeat scroll;
 }
